@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./banner.png" alt="Louis Angleys — Ingénieur IA & Data, ENAC Toulouse" width="100%"/>
+  <img src="./banner.png" alt="Louis Angleys — trouver le vrai problème, puis le résoudre" width="100%"/>
 </div>
 
 ---
