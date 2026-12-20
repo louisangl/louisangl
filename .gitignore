@@ -1,6 +1,3 @@
-# Ignore profile-specific banner
-banner.png
-
 # System files
 .DS_Store
 Thumbs.db

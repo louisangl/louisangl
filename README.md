@@ -1,82 +1,81 @@
 <div align="center">
-  <img src="./banner.png" alt="Louis Angleys — Ingénieur IA Générative & Systèmes Agentiques" width="100%"/>
+  <img src="./banner.png" alt="Louis Angleys — Ingénieur IA & Data, ENAC Toulouse" width="100%"/>
 </div>
 
 ---
 
-Ingénieur diplômé de l'ENAC (École Nationale de l'Aviation Civile), je me spécialise dans la conception de systèmes IA orientés production : pipelines RAG/GraphRAG, agents autonomes, observabilité. Mon parcours mêle formation d'ingénieur classique — algorithmique, réseaux, mécanique du vol — à une pratique intensive de l'écosystème LLM depuis 2023.
+Ingénieur ENAC en data et IA, je conçois des agents LLM branchés sur les systèmes des entreprises et je les emmène de la première démo à la production. Je suis aujourd'hui **AI Solutions Engineer chez [Prisme.ai](https://prisme.ai)**, une plateforme d'IA agentique pour les grandes entreprises : connecteurs MCP vers les outils métier, évaluation et observabilité des agents, livraison chez les clients.
 
-Ce qui me motive vraiment : appliquer ces outils à des problèmes industriels concrets, en particulier dans l'aéronautique où les enjeux de **décarbonation** sont massifs et où la data reste encore largement sous-exploitée. Réduire l'empreinte carbone d'un vol de quelques pourcents à l'échelle d'une flotte, c'est un impact réel — et c'est le genre de problème où physique, données et IA se rejoignent.
-
-Je cherche une première opportunité (CDI, V.I.E, ou expérience à l'international) pour mettre ces compétences au service de projets ambitieux.
+L'aéronautique, c'est mon terrain de formation à l'ENAC et une passion qui ne m'a pas quitté : un domaine où la donnée reste largement sous-exploitée, où les enjeux de **décarbonation** sont massifs, et où physique, données et IA se rejoignent. C'est là que je teste, sur mon temps perso, les briques que j'utilise au quotidien (MCP, agents, évaluation). D'où mon projet du moment :
 
 ---
 
-## Ce sur quoi je travaille
+## Projet perso en cours
 
-### GraphRAG — Groupe ADP `Stage PFE · 6 mois · Orly`
+### ✈️ metar-mcp-copilot `En cours`
 
-Durant mon stage de fin d'études au sein de la Direction Innovation du Groupe ADP (Aéroports de Paris), j'ai conçu un système **GraphRAG** de bout en bout pour optimiser des processus métiers complexes.
+Un copilote de régulation des vols (*flight dispatch*) bâti sur le **Model Context Protocol**. Chaque source opérationnelle (météo METAR/TAF, NOTAM, données aéroport, trafic ADS-B, carburant et dégagements) est exposée par un serveur MCP indépendant, et un agent orchestrateur les combine pour répondre en langage naturel : *« Prépare un briefing météo pour un A320 LFBO → LEMD départ 18:00 UTC. »*
 
-Le problème de départ : les systèmes RAG vectoriels classiques échouent sur les requêtes "multi-hop" — celles qui nécessitent de traverser plusieurs documents liés pour construire une réponse. Par exemple : *"Quelles procédures de maintenance sont impactées par ce nouveau marché de signalisation ?"* implique de relier un marché à des équipements, puis des équipements à des manuels — une chaîne de causalité qu'un RAG vectoriel ne voit pas.
+Le chatbot compte moins que ce qu'il y a autour : un jeu de 10 scénarios d'évaluation (outils attendus, faits que la réponse doit contenir), l'observabilité de l'agent et une CI qui garde le tout testé.
 
-La solution : remplacer la recherche vectorielle pure par un **graphe de connaissances** (Neo4j, puis Apache AGE en pré-production), et orchestrer la récupération via un pipeline **ReAct** qui raisonne sur la nécessité d'aller chercher des informations complémentaires dans le graphe. Résultat sur notre golden dataset interne : **55% → 80% de correctness** sur les requêtes multi-hop.
+- ✅ Serveur `metar-taf` fonctionnel et testé (aviationweather.gov)
+- 🚧 Serveurs `airport-data`, `flight-tracking`, `fuel-altn`, `notam` et orchestrateur
+
+→ [`metar-mcp-copilot`](https://github.com/louisangl/metar-mcp-copilot)
+
+---
+
+## Expérience
+
+### GraphRAG — Groupe ADP `Stage de fin d'études · 6 mois · Orly`
+
+J'ai conçu un système **GraphRAG** de bout en bout pour répondre à des questions complexes sur le corpus documentaire du Groupe ADP (Aéroports de Paris).
+
+Le problème de départ : les RAG vectoriels classiques échouent sur les requêtes *multi-hop*, celles qui demandent de relier plusieurs documents. Par exemple : *« Quelles procédures de maintenance sont impactées par ce nouveau marché de signalisation ? »* oblige à relier un marché à des équipements, puis ces équipements à des manuels.
+
+La solution : un **graphe de connaissances** (Neo4j, puis Apache AGE en pré-production) interrogé par un pipeline **ReAct** qui décide quand retourner chercher dans le graphe. Sur notre golden dataset interne, la *correctness* des requêtes multi-hop passe de **55 % à 80 %**.
 
 → Architecture, choix techniques et leçons apprises : [`graphrag-pipeline`](https://github.com/louisangl/graphrag-pipeline)
 
----
+### IA pour l'aéronautique — Freelance `2026`
 
-### Aircraft Fuel Digital Twin `En cours`
-
-Projet personnel à la croisée de ma formation aéronautique et de mes intérêts pour la décarbonation. L'idée : construire un **jumeau numérique** de consommation carburant d'un aéronef à partir de données de vol réelles.
-
-Ingestion des trajectoires ADS-B via l'API OpenSky Network, puis application d'un modèle physique maison — équations de traînée, poussée et variation de masse — pour reconstituer la consommation litre par litre et estimer l'empreinte CO₂ par vol. À terme : comparer des scénarios de trajectoire alternatifs sur leur impact environnemental, et explorer un couplage avec un modèle ML pour la prédiction.
+Workflows agentiques et orchestration multi-agents (MCP, LangGraph) avec observabilité et évaluation. Entraînement de réseaux de neurones informés par la physique (**PINNs**) pour le jumeau numérique d'un système carburant : la physique n'est pas traitée comme une boîte noire, elle devient une contrainte explicite de la loss.
 
 ---
 
-### Chatbot LLM orienté production `En cours`
-
-Stack MLOps légère autour d'un chatbot LLM : inférence **Groq**, observabilité complète via **Langfuse** (traces, évaluations, coûts), architecture modulaire pensée pour l'itération rapide. L'objectif est moins le chatbot lui-même que la stack de monitoring et d'évaluation autour — ce qui manque dans la plupart des projets LLM publics.
-
----
-
-### PINNs — Physics-Informed Neural Networks `Exploration`
-
-Réseaux de neurones contraints par des équations différentielles, appliqués à des problèmes de dynamique de vol. L'idée : ne pas traiter la physique comme une boîte noire mais en faire une contrainte explicite dans la loss. PyTorch.
-
----
- 
 ## Stack
 
- **Langages & backend**
+**IA & agents**
 
-![Python](https://img.shields.io/badge/Python-0f1923?style=for-the-badge&logo=python&logoColor=7ab8e0) ![FastAPI](https://img.shields.io/badge/FastAPI-0f1923?style=for-the-badge&logo=fastapi&logoColor=5dcaa5) ![Docker](https://img.shields.io/badge/Docker-0f1923?style=for-the-badge&logo=docker&logoColor=7ab8e0) ![Git](https://img.shields.io/badge/Git-0f1923?style=for-the-badge&logo=git&logoColor=f0997b) ![CI/CD](https://img.shields.io/badge/CI%2FCD-0f1923?style=for-the-badge&logo=githubactions&logoColor=7ab8e0)
+![MCP](https://img.shields.io/badge/MCP-0f1923?style=for-the-badge&logo=modelcontextprotocol&logoColor=a99de8) ![Claude](https://img.shields.io/badge/Claude-0f1923?style=for-the-badge&logo=claude&logoColor=f0997b) ![LangGraph](https://img.shields.io/badge/LangGraph-0f1923?style=for-the-badge&logo=langchain&logoColor=a99de8) ![Langfuse](https://img.shields.io/badge/Langfuse-0f1923?style=for-the-badge&logoColor=a99de8) ![Groq](https://img.shields.io/badge/Groq-0f1923?style=for-the-badge&logoColor=5dcaa5)
 
-**Data & bases**
+**ML**
 
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0f1923?style=for-the-badge&logo=postgresql&logoColor=7ab8e0) ![pgvector](https://img.shields.io/badge/pgvector-0f1923?style=for-the-badge&logo=postgresql&logoColor=5dcaa5) ![Neo4j](https://img.shields.io/badge/Neo4j-0f1923?style=for-the-badge&logo=neo4j&logoColor=5dcaa5) ![Apache AGE](https://img.shields.io/badge/Apache%20AGE-0f1923?style=for-the-badge&logo=apache&logoColor=f0997b) ![Spark](https://img.shields.io/badge/Spark-0f1923?style=for-the-badge&logo=apachespark&logoColor=ef9f27)
+![PyTorch](https://img.shields.io/badge/PyTorch-0f1923?style=for-the-badge&logo=pytorch&logoColor=ef9f27) ![Scikit--learn](https://img.shields.io/badge/Scikit--learn-0f1923?style=for-the-badge&logo=scikitlearn&logoColor=ef9f27) ![HuggingFace](https://img.shields.io/badge/Hugging%20Face-0f1923?style=for-the-badge&logo=huggingface&logoColor=ef9f27)
 
-**ML & IA**
+**Langages & backend**
 
-![PyTorch](https://img.shields.io/badge/PyTorch-0f1923?style=for-the-badge&logo=pytorch&logoColor=ef9f27) ![Scikit--learn](https://img.shields.io/badge/Scikit--learn-0f1923?style=for-the-badge&logo=scikitlearn&logoColor=ef9f27) ![HuggingFace](https://img.shields.io/badge/Hugging%20Face-0f1923?style=for-the-badge&logo=huggingface&logoColor=ef9f27) ![LangGraph](https://img.shields.io/badge/LangGraph-0f1923?style=for-the-badge&logo=langchain&logoColor=a99de8)
+![Python](https://img.shields.io/badge/Python-0f1923?style=for-the-badge&logo=python&logoColor=7ab8e0) ![TypeScript](https://img.shields.io/badge/TypeScript-0f1923?style=for-the-badge&logo=typescript&logoColor=7ab8e0) ![React](https://img.shields.io/badge/React-0f1923?style=for-the-badge&logo=react&logoColor=5dcaa5) ![FastAPI](https://img.shields.io/badge/FastAPI-0f1923?style=for-the-badge&logo=fastapi&logoColor=5dcaa5) ![Docker](https://img.shields.io/badge/Docker-0f1923?style=for-the-badge&logo=docker&logoColor=7ab8e0) ![CI/CD](https://img.shields.io/badge/CI%2FCD-0f1923?style=for-the-badge&logo=githubactions&logoColor=7ab8e0)
 
-**Observabilité & infra**
+**Données**
 
-![Langfuse](https://img.shields.io/badge/Langfuse-0f1923?style=for-the-badge&logoColor=a99de8) ![Groq](https://img.shields.io/badge/Groq-0f1923?style=for-the-badge&logoColor=5dcaa5) ![Azure](https://img.shields.io/badge/Azure-0f1923?style=for-the-badge&logo=microsoftazure&logoColor=7ab8e0)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0f1923?style=for-the-badge&logo=postgresql&logoColor=7ab8e0) ![pgvector](https://img.shields.io/badge/pgvector-0f1923?style=for-the-badge&logo=postgresql&logoColor=5dcaa5) ![Neo4j](https://img.shields.io/badge/Neo4j-0f1923?style=for-the-badge&logo=neo4j&logoColor=5dcaa5) ![Apache AGE](https://img.shields.io/badge/Apache%20AGE-0f1923?style=for-the-badge&logo=apache&logoColor=f0997b)
+
+---
 
 ## Projets académiques
 
-Projets réalisés à l'ENAC (Toulouse) et à la Sapienza Università di Roma (Erasmus 2024). Détails et code dans [`academic-projects`](https://github.com/louisangl/academic-projects).
+Projets réalisés à l'ENAC (Toulouse) et à la Sapienza Università di Roma (Erasmus 2024). Détails dans [`academic-projects`](https://github.com/louisangl/academic-projects).
 
-- **Optimisation de trajectoires par algorithme génétique** — optimisation 2D en espace contraint, programmation fonctionnelle, ENAC
-- **Simulation de trafic aérien Java / MCTS** — moteur de simulation avec agents décisionnels, méthode Agile, ENAC
-- **Cinématique inverse par réseau de neurones** — apprentissage de la fonction inverse position → angles, PyTorch, Sapienza di Roma
+- **Optimisation de trajectoires par algorithme génétique** : optimisation 2D en espace contraint, programmation fonctionnelle (OCaml), ENAC
+- **Simulation de trafic aérien Java / MCTS** : moteur de simulation avec agents décisionnels, méthode Agile, ENAC
+- **Cinématique inverse par réseau de neurones** : apprentissage de la fonction inverse position → angles, PyTorch, Sapienza
 
 ---
 
 ## Ailleurs
 
-En dehors du code, je suis de près les marchés financiers — analyse macro, stratégies de couverture, comportement des actifs en période de stress. Un autre terrain où les données et le raisonnement structuré font la différence.
+En dehors du code, je suis de près les marchés financiers : analyse macro, stratégies de couverture, comportement des actifs en période de stress. Un autre terrain où les données et le raisonnement structuré font la différence.
 
 Je voyage quand je peux (Colombie, Chine, États-Unis), je fais du calisthenics, du tennis et du trail.
 
